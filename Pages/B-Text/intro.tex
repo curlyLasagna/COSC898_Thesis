@@ -76,7 +76,7 @@ file, which empirical studies have shown to support high build reproducibility a
 time and platforms~\cite{duNixRescueReproducible2026a,bandtAssessmentReproducibilityNix2025,malkaReproducibilityBuildEnvironments2024}.
 Through ephemeral development shells (\texttt{devShells}), students can activate
 a fully configured environment with a single shell invocation (\texttt{nix
-develop}) and deactivate the same development shell without incurring side effects
+	develop}) and deactivate the same development shell without incurring side effects
 on their host system~\cite{5BuildingReproducible,duNixRescueReproducible2026a}.
 This isolation is especially beneficial for students enrolled concurrently in
 multiple computer science courses with differing or conflicting technical
@@ -195,28 +195,28 @@ In answering these questions, this thesis makes four concrete contributions to c
 science education. Together, these contributions bridge the gap between declarative
 development environments and practical classroom deployment:
 \begin{enumerate}
-    \item We design and implement \texttt{course-flake-generator}\footnote{\url{https://github.com/curlyLasagna/Thesis-Flake-Generator}},
-        an open-standard agent skill that equips an instructor's AI agent
-        harness to extract software requirements from assignment documents and
-        existing codebases, generate \texttt{flake.nix} files, validate them in a
-        closed loop, and produce pinned \texttt{flake.lock} files ready for classroom
-        distribution.
+	\item We design and implement \texttt{course-flake-generator}\footnote{\url{https://github.com/curlyLasagna/Thesis-Flake-Generator}},
+	      an open-standard agent skill that equips an instructor's AI agent
+	      harness to extract software requirements from assignment documents and
+	      existing codebases, generate \texttt{flake.nix} files, validate them in a
+	      closed loop, and produce pinned \texttt{flake.lock} files ready for classroom
+	      distribution.
 
-    \item Across a two-track computer science curriculum benchmark (Computer
-        Science and Data Science), we evaluate how the custom agent skill, closed-loop
-        compiler verification, and package discovery strategies (evaluating the primary
-        \texttt{mcp-nixos} registry server alongside a native Nix CLI fallback
-        condition) influence synthesis accuracy (Pass@$k$), package precision,
-        and dependency over-provisioning across frontier and open-weight models.
+	\item Across a two-track computer science curriculum benchmark (Computer
+	      Science and Data Science), we evaluate how the custom agent skill, closed-loop
+	      compiler verification, and package discovery strategies (evaluating the primary
+	      \texttt{mcp-nixos} registry server alongside a native Nix CLI fallback
+	      condition) influence synthesis accuracy (Pass@$k$), package precision,
+	      and dependency over-provisioning across frontier and open-weight models.
 
-    \item We develop a script to automate tests of the generated flakes across fresh,
-        unmounted Linux containers and macOS virtual machines, quantifying cross-platform
-        reproduction rates before environments reach student laptops.
+	\item We develop a script to automate tests of the generated flakes across fresh,
+	      unmounted Linux containers and macOS virtual machines, quantifying cross-platform
+	      reproduction rates before environments reach student laptops.
 
-    \item We provide an operational, adoption, and software supply-chain security
-        analysis of deploying declarative Nix Flake environments in computer science
-        curricula, examining upstream availability, package maintenance, and binary
-        cache trust boundaries.
+	\item We provide an operational, adoption, and software supply-chain security
+	      analysis of deploying declarative Nix Flake environments in computer science
+	      curricula, examining upstream availability, package maintenance, and binary
+	      cache trust boundaries.
 \end{enumerate}
 
 \section{Organization of the Thesis}
