@@ -1,7 +1,27 @@
 \prefacesection{Keys to Symbols, Abbreviations, or Nomenclature}
 
-%% optional abbrevations page
-% uncomment \useabbr to activate, or comment to deactivate in Dissertation.tex
-% Do Not delete this file!
-
-[Optional - If used, the layout is up to the discretion of the student in consultation with the thesis/dissertation chairperson. The symbols, abbreviations, and nomenclature are to be consistent with those specified by the academic discipline and style manual.]
+\begin{description}
+	\item[\textbf{CLI}] Command-Line Interface.
+	\item[\textbf{Closure}] The transitive set of all \texttt{/nix/store} paths required to build or run a realized Nix derivation.
+	\item[\textbf{Derivation}] A declarative Nix build blueprint specifying inputs, builder, dependencies, and outputs.
+	\item[\textbf{\texttt{devShell}}] An ephemeral Nix development shell instantiated via \texttt{nix develop} with declared packages and environment variables on \texttt{PATH}.
+	\item[\textbf{DSL}] Domain-Specific Language.
+	\item[\textbf{FHS}] Filesystem Hierarchy Standard. Defines the conventional directory structure and shared system paths (such as \texttt{/usr/bin} and \texttt{/lib}) used by Unix-like operating systems.
+	\item[\textbf{Flake}] A standardized Nix project interface governed by a declarative \texttt{flake.nix} specification and a cryptographically pinned \texttt{flake.lock} file.
+	\item[\textbf{IaC}] Infrastructure as Code.
+	\item[\textbf{LLM}] Large Language Model.
+	\item[\textbf{LSP}] Language Server Protocol. A standardized protocol that decouples code editors from language-specific tooling such as autocompletion, diagnostics, and symbol lookup.
+	\item[\textbf{MCP}] Model Context Protocol, a standardized interface connecting AI agents to external tools and data sources (e.g., \texttt{mcp-nixos}).
+	\item[\textbf{NAR}] Nix Archive, a deterministic serialization format hashed for content addressing in Nix.
+	\item[\textbf{OCI}] Open Container Initiative. An open standard for defining portable container image.
+	\item[\textbf{Pass@$k$}] The unbiased probability estimator that at least one of $k$ generated candidate environments passes all validation stages.
+	\item[\textbf{REPL}] Read--Eval--Print Loop.
+	\item[\textbf{RQ}] Research Question.
+	\item[\textbf{SOTA}] State of the Art.
+	\item[\textbf{SSH}] Secure Shell.
+	\item[\textbf{Substituter}] A binary cache endpoint serving pre-built, cryptographically signed Nix store paths.
+	\item[\textbf{UTAUT}] Unified Theory of Acceptance and Use of Technology.
+	\item[\textbf{VM}] Virtual Machine.
+	\item[\textbf{VPN}] Virtual Private Network.
+	\item[\textbf{WSL2}] Windows Subsystem for Linux 2.
+\end{description}
