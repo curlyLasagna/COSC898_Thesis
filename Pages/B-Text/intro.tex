@@ -168,7 +168,7 @@ When the MCP server is unavailable or disabled, the skill provides a fallback
 procedure using native Nix CLI inspection tools (such as \texttt{nix search} and
 \texttt{nix eval}). Additionally, rather than relying on package search alone, the
 workflow exploits the deterministic nature of Nix evaluation: when a generated
-flake contains syntax or typing errors, static checking and devShell activation from
+flake contains syntax or typing errors, static checking and \texttt{devShell} activation from
 \texttt{nix flake check} and \texttt{nix develop} respectively are captured and fed
 back into the agent harness in a closed-loop recovery cycle~\cite{zhangDeployabilityCentricInfrastructureasCodeGeneration2025,mengAgentHarnessLarge2026}.
 This feedback loop allows the agent to iteratively self-correct invalid
@@ -186,11 +186,10 @@ deterministic, cross-platform environment reproducibility while providing
 students with a frictionless, single-command onboarding experience.
 
 To evaluate each phase of the proposed assignment-to-flake workflow (from
-agentic requirement extraction and generation in Stages~1--4, to cross-platform
-portability of the instructor-approved environment in Stage~5, to student activation
-in practice in Stage~6), this research pursues three primary research questions.
-These questions systematically investigate synthesis reliability, cross-platform reproduction
-fidelity, and student onboarding ergonomics: \rqlist
+agentic requirement extraction and generation in Stages~1--4 to cross-platform
+portability of the instructor-approved environment in Stage~5), this research
+pursues two primary research questions. These questions systematically investigate
+synthesis reliability and cross-platform reproduction: \rqlist
 
 In answering these questions, this thesis makes four concrete contributions to computer
 science education. Together, these contributions bridge the gap between declarative
@@ -214,11 +213,10 @@ development environments and practical classroom deployment:
         unmounted Linux containers and macOS virtual machines, quantifying cross-platform
         reproduction rates before environments reach student laptops.
 
-    \item Through an onboarding study on clean virtual machines, we compare
-        single-command student activation (\texttt{nix develop}) against manual installation
-        from assignment guides in terms of setup time deltas, procedural error
-        prevention, and cognitive friction, complemented by an operational and
-        security analysis of Nix.
+    \item We provide an operational, adoption, and software supply-chain security
+        analysis of deploying declarative Nix Flake environments in computer science
+        curricula, examining upstream availability, package maintenance, and binary
+        cache trust boundaries.
 \end{enumerate}
 
 \section{Organization of the Thesis}
@@ -228,12 +226,13 @@ reviews related literature in software environment standardization,
 infrastructure-as-code generation, and functional package management, and
 establishes the Nix foundations required for the study. Chapter~\ref{RQ} pairs the
 research questions with testable hypotheses and details the system architecture of
-our AI-assisted worflow. Chapter~\ref{chap:testing} describes the experimental
-methodology, dataset construction, clean-container replay protocol, and student onboarding
-study. Chapter~\ref{chap:results} analyzes the empirical results, comparing model
-synthesis accuracy, tool utilization patterns, clean-container reproduction outcomes,
-and student onboarding ergonomics. Finally, Chapter~\ref{conclusion} summarizes
+our AI-assisted workflow. Chapter~\ref{chap:testing} describes the experimental
+methodology, dataset construction, and clean-container replay protocol.
+Chapter~\ref{chap:results} analyzes the empirical results, comparing model
+synthesis accuracy, tool utilization patterns, and clean-container reproduction
+outcomes. Finally, Chapter~\ref{conclusion} summarizes
 the empirical findings of this thesis, examines operational limitations of Nix,
 challenges surrounding classroom adoption, and software supply-chain security considerations
 in Section~\ref{sec:operational-constraints}, and highlights promising avenues
-for future research.
+for future research. Appendix~\ref{apd:a} discloses the use of generative AI
+tools in this work and provides the complete natural language benchmark inputs.
