@@ -249,7 +249,7 @@ interpreters, shell hooks, and other transitive dependencies needed by those
 executables. Nix makes this closure explicit and can construct a shell in which selected
 package binaries are available through \texttt{PATH}. The experimental command \texttt{nix
 develop} is the primary interface used in this thesis to activate what is known
-as the dev shell.
+as the \texttt{devShell}.
 
 The store model explains both the benefit and the limitation evaluated by RQ2. A host
 on which an environment has already been used may contain a large, warmed store
@@ -266,7 +266,7 @@ The \texttt{flake.nix} file declares inputs and outputs. Inputs commonly include
 Nixpkgs, the Nix package manager or other Git repositories; outputs may include
 packages, applications, NixOS configurations, or development shells.
 
-\begin{lstlisting}[caption={Example of a flake file}, label={lst:example-flake-nix}]
+\begin{lstlisting}[caption={Example of a Flake File}, label={lst:example-flake-nix}]
 {
   description = "Go Development Environment";
 
@@ -413,15 +413,17 @@ Furthermore, no prior academic work has investigated combining specialized custo
 agent skills, local codebase and document requirement inference, real-time MCP registry
 retrieval, and deterministic Nix evaluation feedback to bridge the cognitive
 divide between natural language course requirements and functional development
-environments.
+environments. Table~\ref{tab:env-comparison} summarizes the advantages and
+disadvantages of each development environment management approach.
 \begin{table}[htbp]
     \centering
+    \singlespacing
     \caption{Comparison of Development Environment Management Approaches}
-    \label{tab:env-comparison} \small
-    \renewcommand{\arraystretch}{1.2}
-    \setlist[itemize]{leftmargin=1.2em, labelsep=0.4em, labelindent=0pt, topsep=0pt, partopsep=0pt, itemsep=1pt, parsep=0pt}
+    \label{tab:env-comparison} \footnotesize
+    \renewcommand{\arraystretch}{1.0}
+    \setlist[itemize]{leftmargin=1.1em, labelsep=0.35em, labelindent=0pt, topsep=0pt, partopsep=0pt, itemsep=1pt, parsep=0pt}
     \begin{tabularx}
-        {\textwidth}{@{}l >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X@{}}
+        {\textwidth}{@{}>{\RaggedRight\arraybackslash}p{3.1cm} >{\RaggedRight\arraybackslash}X >{\RaggedRight\arraybackslash}X@{}}
         \toprule \textbf{Approach} & \textbf{Advantages} & \textbf{Disadvantages}
         \\ \midrule Institution-Hosted Server &
         \vspace{-0.5\baselineskip}

@@ -43,21 +43,21 @@ COLOR_PASS3 = "#8250df"     # Purple
 GRID_COLOR = "#e5e7eb"
 
 # -----------------------------------------------------------------------------
-# Data Definition (Filtered: 7 Tasks, excluding Elixir/SQLite PDF & Nix Install Guide)
+# Data Definition (Filtered: 6 Tasks matching Table III & Table VI)
 # -----------------------------------------------------------------------------
-# GPT-OSS 120B: Skill (Run 183227): pass@1=66.67%, pass@3=85.71%, tokens=32,679
-# GPT-OSS 120B: No skill (Run 221920): pass@1=9.52%, pass@3=28.57%, tokens=27,303
-# Gemini: Skill (Run 231204): pass@1=100.0%, pass@3=100.0%, tokens=204,211
-# Gemini: No skill (Run 171051): pass@1=100.0%, pass@3=100.0%, tokens=207,859
+# GPT-OSS 120B: Skill (Run 183227): pass@1=61.11%, pass@3=83.33%, tokens=32,761
+# GPT-OSS 120B: No skill (Run 221920): pass@1=11.11%, pass@3=33.33%, tokens=27,044
+# Gemini: Skill (Run 231204): pass@1=100.0%, pass@3=100.0%, tokens=198,945
+# Gemini: No skill (Run 171051): pass@1=100.0%, pass@3=100.0%, tokens=188,804
 
 data = {
     "GPT-OSS 120B": {
-        "Skill": {"pass@1": 66.67, "pass@3": 85.71, "tokens": 32679, "run_id": "183227"},
-        "No skill": {"pass@1": 9.52, "pass@3": 28.57, "tokens": 27303, "run_id": "221920"},
+        "Skill": {"pass@1": 61.11, "pass@3": 83.33, "tokens": 32761, "run_id": "183227"},
+        "No skill": {"pass@1": 11.11, "pass@3": 33.33, "tokens": 27044, "run_id": "221920"},
     },
     "Gemini": {
-        "Skill": {"pass@1": 100.0, "pass@3": 100.0, "tokens": 204211, "run_id": "231204"},
-        "No skill": {"pass@1": 100.0, "pass@3": 100.0, "tokens": 207859, "run_id": "171051"},
+        "Skill": {"pass@1": 100.0, "pass@3": 100.0, "tokens": 198945, "run_id": "231204"},
+        "No skill": {"pass@1": 100.0, "pass@3": 100.0, "tokens": 188804, "run_id": "171051"},
     }
 }
 

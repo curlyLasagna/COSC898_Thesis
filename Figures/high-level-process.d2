@@ -43,7 +43,7 @@ spec: "Specification & Autonomous Synthesis" {
     LLM -> skill: /call-skill
   }
 
-  MCP: nixos-mcp
+  MCP: mcp-nixos
 
   prof -> junction: Provides
   junction -> codebase
@@ -90,7 +90,7 @@ dist: "Verification & Distribution" {
 
   output -> verify: Activates & verifies
   verify -> cms: Publishes to
-  cms -> student: Downloads assignment folder\n& activates flake.nix dev shell
+  cms -> student: Downloads assignment folder\n& activates flake.nix devShell
 }
 
 spec -> dist: {

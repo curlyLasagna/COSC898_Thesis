@@ -28,6 +28,13 @@
 % This is a rare case. If there is a single number or character at the end of a paragraph, use a ~ mark to connect them. e.g., ``xxxxxxxx and here is the last objective~i.''
 % in this way, ~ will be rendered as a space and make sure the last character ``i'' will not be isolated in a new line.
 %%% -----------------------------------------------------------------------
+\DocumentMetadata{
+  lang=en-US,
+  pdfversion=2.0,
+  pdfstandard=ua-2,
+  tagging=on,
+  tagging-setup={math/mathml/luamml/load=false}
+}
 \documentclass{TUgrad}
 \newfontfamily\zedmono{ZedMonoNerdFont}[
   Path=Fonts/,
@@ -54,11 +61,16 @@
 \AtBeginDocument{%
   \counterwithout{lstlisting}{chapter}%
 }
+% Suspend PDF tagging around listings (unsupported by tagpdf) to keep structure tree valid
+\AddToHook{env/lstlisting/before}{\par\SuspendTagging{lstlisting}}
+\AddToHook{env/lstlisting/after}{\par\ResumeTagging{lstlisting}}
 %%% -----------------------------------------------------------------------
 %% replace with your title, no need to type in capital, the template will make capital automatically
 % use \\ to break the lines and make the title inverse pyramid looking
 \thesistitle{
-From Assignment Documents to Reproducible Development Environments: An AI-Assisted Approach for Computer Science Education.
+From Assignment Documents to Reproducible Development \\
+Environments: An AI-Assisted Approach for \\
+Computer Science Education
 }
 %% replace with your name
 \authorname{Luis Dale Gascon}
@@ -85,29 +97,31 @@ From Assignment Documents to Reproducible Development Environments: An AI-Assist
 \uselistings
 %% optional abbrevations page
 % uncomment \useabbr to activate, or comment to deactivate
-% \useabbr
+\useabbr
 %% default without numbering headings
 % uncomment \usenumbering to activate, or comment to deactivate
 % \usenumbering
 %% default without highlight for references and links
 % uncomment \hypersetup{hidelinks} to activate, or comment for proofreading
 % final submission requires no highlight! make sure you have \hypersetup{hidelinks} activated!
-\hypersetup{hidelinks}
+\hypersetup{
+  hidelinks,
+  pdftitle={From Assignment Documents to Reproducible Development Environments: An AI-Assisted Approach for Computer Science Education},
+  pdfauthor={Luis Dale Gascon},
+  pdfdisplaydoctitle=true
+}
 %%% -----------------------------------------------------------------------
 %% Research Question Macros
 \newcommand{\rqonetitle}{\textbf{RQ1:}}
 \newcommand{\rqtwotitle}{\textbf{RQ2:}}
-\newcommand{\rqthreetitle}{\textbf{RQ3:}}
 
 \newcommand{\rqone}{\rqonetitle\ Can AI automatically generate functional development environments from CS assignment requirements?}
 \newcommand{\rqtwo}{\rqtwotitle\ Can those generated environments be reproduced consistently across different computing platforms?}
-\newcommand{\rqthree}{\rqthreetitle\ What are the potential benefits and practical limitations of this approach for student onboarding?}
 
 \newcommand{\rqlist}{%
 \begin{enumerate}
 	\item \rqone
 	\item \rqtwo
-	\item \rqthree
 \end{enumerate}%
 }
 %%% -----------------------------------------------------------------------
@@ -132,10 +146,6 @@ From Assignment Documents to Reproducible Development Environments: An AI-Assist
 % -------------------------------------------------------------------------
 % Part 4 - Conclusion
 \input{Pages/B-Text/conclusion}
-% -------------------------------------------------------------------------
-% Examples of some special cases and how to handle with them
-% please delete/comment the next input line before final submission
-\input{Pages/B-Text/examples}
 %%% -----------------------------------------------------------------------
 %% Appendix, if no need, comment all this part
 \appendix

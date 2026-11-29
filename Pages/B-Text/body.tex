@@ -106,12 +106,19 @@ to ensure that only verified configurations progress toward student deployment:
 	      working directly on the assignment.
 \end{enumerate}
 
+In this thesis, our empirical evaluation focuses on Stages~1--5: automated
+requirement extraction, \texttt{flake.nix} synthesis, and closed-loop validation
+(\textbf{RQ1}), followed by cross-platform clean-environment verification of the
+pinned configuration (\textbf{RQ2}). Stage~6 represents the downstream classroom
+deployment target enabled by these verified artifacts, with formal human-subjects
+evaluation of student onboarding left to future work.
+
 \begin{figure}[htbp]
 	\centering
 	\includegraphics[
 		width=\linewidth,
 		keepaspectratio,
-		alt={Architecture flowchart divided into two panels: Specification and Synthesis on the left, and Verification and Distribution on the right. On the left, an instructor provides any combination of natural language instructions, an instruction guide, or source code to an agent harness where an LLM invokes the Course Flake Generator skill and queries nixos-mcp for package metadata. On the right, the generated flake.nix is placed in an assignment folder, activated and verified by the instructor, published to a course management system or online repository, and downloaded by students to activate the development shell.}
+		alt={Architecture flowchart divided into two panels: Specification and Synthesis on the left, and Verification and Distribution on the right. On the left, an instructor provides any combination of natural language instructions, an instruction guide, or source code to an agent harness where an LLM invokes the Course Flake Generator skill and queries mcp-nixos for package metadata. On the right, the generated flake.nix is placed in an assignment folder, activated and verified by the instructor, published to a course management system or online repository, and downloaded by students to activate the devShell.}
 	]{
 		Figures/high-level-process.pdf
 	}
@@ -303,7 +310,7 @@ streaming.
 
 We also wanted to assess how model architecture and parameter size influence Nix
 flake synthesis, experiments were conducted across two language models: Google
-Gemini~3.8 Flash and GPT-OSS 120B, both configured with medium reasoning effort within
+\texttt{Gemini~3.8 Flash} and \texttt{GPT-OSS 120B}, both configured with medium reasoning effort within
 the antigravity cli harness. Evaluating models across different parameter scales
 allows us to assess whether smaller, cost-effective models can synthesize functionally
 equivalent environments when equipped with the agent skill.
@@ -691,14 +698,14 @@ models on natural language specifications.
 
 \begin{table}[htbp]
 	\centering
-	\caption{Agent flake.nix Generation Performance on Natural Language Prompts}
+	\caption{Agent \texttt{flake.nix} Generation Performance on Natural Language Prompts}
 	\label{tab:model-synthesis-results}
 	\begin{tabular}{llccc}
-		\toprule \textbf{Model}   & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
-		\midrule Gemini 3.8 Flash & Skill              & 95.24\%         & 100.00\%        & 221,295              \\
-		Gemini 3.8 Flash          & No Skill           & 88.10\%         & 100.00\%        & 102,640              \\
-		\midrule GPT-OSS 120B     & Skill              & 73.81\%         & 78.57\%         & 26,974               \\
-		GPT-OSS 120B              & No Skill           & 33.33\%         & 64.29\%         & 18,116               \\
+		\toprule \textbf{Model}            & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
+		\midrule \texttt{Gemini 3.8 Flash} & Skill              & 95.24\%         & 100.00\%        & 221,295              \\
+		\texttt{Gemini 3.8 Flash}          & No Skill           & 88.10\%         & 100.00\%        & 102,640              \\
+		\midrule \texttt{GPT-OSS 120B}     & Skill              & 73.81\%         & 78.57\%         & 26,974               \\
+		\texttt{GPT-OSS 120B}              & No Skill           & 33.33\%         & 64.29\%         & 18,116               \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -746,11 +753,11 @@ documents.
 	\caption{Agent Performance on Instructional Course Documents}
 	\label{tab:doc-results}
 	\begin{tabular}{llccc}
-		\toprule \textbf{Model}   & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
-		\midrule Gemini 3.8 Flash & Skill              & 100.00\%        & 100.00\%        & 198,945              \\
-		Gemini 3.8 Flash          & No Skill           & 100.00\%        & 100.00\%        & 188,804              \\
-		\midrule GPT-OSS 120B     & Skill              & 61.11\%         & 83.33\%         & 32,761               \\
-		GPT-OSS 120B              & No Skill           & 11.11\%         & 33.33\%         & 27,044               \\
+		\toprule \textbf{Model}            & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
+		\midrule \texttt{Gemini 3.8 Flash} & Skill              & 100.00\%        & 100.00\%        & 198,945              \\
+		\texttt{Gemini 3.8 Flash}          & No Skill           & 100.00\%        & 100.00\%        & 188,804              \\
+		\midrule \texttt{GPT-OSS 120B}     & Skill              & 61.11\%         & 83.33\%         & 32,761               \\
+		\texttt{GPT-OSS 120B}              & No Skill           & 11.11\%         & 33.33\%         & 27,044               \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -760,11 +767,11 @@ documents.
 	\includegraphics[
 		width=0.85\linewidth,
 		keepaspectratio,
-		alt={Line chart comparing GPT-OSS 120B pass rates on instructional course documents with and without the custom skill. With the custom skill, accuracy increases from 66.67 percent at pass@1 to 85.71 percent at pass@3, compared to the no-skill baseline of 9.52 percent at pass@1 and 28.57 percent at pass@3.}
+		alt={Line chart comparing GPT-OSS 120B pass rates on the six instructional course documents with and without the custom skill. With the custom skill, accuracy increases from 61.11 percent at pass@1 to 83.33 percent at pass@3, compared to the no-skill baseline of 11.11 percent at pass@1 and 33.33 percent at pass@3.}
 	]{
 		Figures/document-gpt-oss-120b-pass-at-k.pdf
 	}
-	\caption{GPT-OSS~120B Pass@$k$ Comparison on Instructional Course Documents}
+	\caption{\texttt{GPT-OSS~120B} Pass@$k$ Comparison on Instructional Course Documents}
 	\label{fig:doc-gpt-oss-pass-at-k}
 \end{figure}
 
@@ -773,11 +780,11 @@ documents.
 	\includegraphics[
 		width=\linewidth,
 		keepaspectratio,
-		alt={Line chart comparing Gemini 3.8 Flash total token consumption across instructional document benchmark tasks with and without the skill. With the skill, token usage remains steady between roughly 184,000 and 241,000 tokens across all tasks. Without the skill, token usage fluctuates widely, spiking near 350,000 tokens on the Elixir/SQLite HTML guide and dropping near 112,000 tokens on the MMP 350 Web Dev guide.}
+		alt={Line chart comparing Gemini 3.8 Flash total token consumption across the six instructional document benchmark tasks with and without the skill. With the skill, token usage remains steady between roughly 184,000 and 241,000 tokens across all six tasks. Without the skill, token usage fluctuates more widely, peaking near 269,000 tokens on ITEC 451 and dropping near 112,000 tokens on the MMP 350 Web Dev guide.}
 	]{
 		Figures/document-runs-gemini-tokens-comparison.pdf
 	}
-	\caption{Gemini~3.8 Flash Per-Document Token Consumption on Instructional
+	\caption{\texttt{Gemini~3.8 Flash} Per-Document Token Consumption on Instructional
 		Course Documents}
 	\label{fig:doc-gemini-tokens}
 \end{figure}
@@ -789,8 +796,8 @@ illustrating more consistent per-task token usage when guided by the skill's doc
 extraction pipeline. Meanwhile, \texttt{GPT-OSS 120B} struggled when processing
 unstructured documents without the skill, achieving only 11.11\% Pass@1 and
 33.33\% Pass@3. Providing the \texttt{course-flake-generator} skill and its document
-extraction pipeline raised \texttt{GPT-OSS 120B}'s accuracy. 61.11\% Pass@1 and
-83.33\% Pass@3 (Figure~\ref{fig:doc-gpt-oss-pass-at-k}). Gemini's high pass rate
+extraction pipeline raised \texttt{GPT-OSS 120B}'s accuracy to 61.11\% Pass@1 and
+83.33\% Pass@3 (Figure~\ref{fig:doc-gpt-oss-pass-at-k}). \texttt{Gemini}'s high pass rate
 despite the lack of skill is due to the model's intelligence in generating its
 own Python script in reading unstructured documents.
 
@@ -798,14 +805,14 @@ A review of the document trial transcripts identified two recurring failure
 modalities that explains \texttt{GPT-OSS 120B} failures:
 
 \begin{enumerate}
-	\item \textbf{Empty Output Errors:} In several document-grounded trials, GPT-OSS~120B
+	\item \textbf{Empty Output Errors:} In several document-grounded trials, \texttt{GPT-OSS~120B}
 	      generated empty conversational responses between background tool calls,
-	      triggering harness runtime errors (\textit{"model output error: model
-		      output must contain either output text or tool calls"}) and exiting prior
+	      triggering harness runtime errors (\textit{``model output error: model
+		      output must contain either output text or tool calls''}) and exiting prior
 	      to generating \texttt{flake.nix}.
 
 	\item \textbf{Deprecated Packages and Skipped Verification:} On the database
-	      setup guide, all three GPT-OSS~120B trials failed because the model repeatedly
+	      setup guide, all three \texttt{GPT-OSS~120B} trials failed because the model repeatedly
 	      declared \texttt{pkgs.mysql}, which has been removed and replaced by \texttt{mariadb}
 	      in Nixpkgs~24.11. Because this smaller model withheld MCP search calls,
 	      relied exclusively on training data, and skipped running the skill's closed-loop
@@ -829,11 +836,11 @@ coursework repositories.
 	\caption{Agent Performance on Existing Coursework Codebases}
 	\label{tab:codebase-results}
 	\begin{tabular}{llccc}
-		\toprule \textbf{Model}   & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
-		\midrule Gemini 3.8 Flash & Skill              & 91.67\%         & 100.00\%        & 189,538              \\
-		Gemini 3.8 Flash          & No Skill           & 100.00\%        & 100.00\%        & 112,004              \\
-		\midrule GPT-OSS 120B     & Skill              & 50.00\%         & 75.00\%         & 29,041               \\
-		GPT-OSS 120B              & No Skill           & 16.67\%         & 50.00\%         & 10,982               \\
+		\toprule \textbf{Model}            & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
+		\midrule \texttt{Gemini 3.8 Flash} & Skill              & 91.67\%         & 100.00\%        & 189,538              \\
+		\texttt{Gemini 3.8 Flash}          & No Skill           & 100.00\%        & 100.00\%        & 112,004              \\
+		\midrule \texttt{GPT-OSS 120B}     & Skill              & 50.00\%         & 75.00\%         & 29,041               \\
+		\texttt{GPT-OSS 120B}              & No Skill           & 16.67\%         & 50.00\%         & 10,982               \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -876,8 +883,8 @@ validation. Inspecting trial transcripts revealed two primary failure modes that
 
 \begin{enumerate}
 	\item \textbf{Inability to traverse nested directories:} On coursework
-	      repositories with nested directories, Gemini~3.8 Flash was able to iterate
-	      across every directory. In contrast, GPT-OSS~120B suffered from premature
+	      repositories with nested directories, \texttt{Gemini~3.8 Flash} was able to iterate
+	      across every directory. In contrast, \texttt{GPT-OSS~120B} suffered from premature
 	      task termination. In \texttt{COSC236\_Labs}, the flakes for \texttt{Lab1}
 	      and \texttt{Lab2}, concluded execution after only 26.8\,s, omitting Labs~3
 	      through~10. Similarly, in Trial~3 of the same task, it generated flakes
@@ -886,13 +893,13 @@ validation. Inspecting trial transcripts revealed two primary failure modes that
 	      process Assignments~7 and~8.
 
 	\item \textbf{Package Hallucination:} When analyzing Python projects without
-	      explicit requirements manifests (\texttt{AI-Assignments}, Trial~3), GPT-OSS~120B
+	      explicit requirements manifests (\texttt{AI-Assignments}, Trial~3), \texttt{GPT-OSS~120B}
 	      fell back to treating language-level libraries as top-level Nixpkgs derivations,
 	      declaring \texttt{pkgs.pandas} and \texttt{pkgs.matplotlib} in \texttt{packages}
 	      rather than constructing an idiomatic \texttt{python3.withPackages}
-	      environment. This triggered immediate Nix evaluation failure: \textit{"error:
+	      environment. This triggered immediate Nix evaluation failure: \textit{``error:
 		      attribute 'pandas' in selection path 'pkgs.pandas' not found. Did you mean
-		      pandoc?"}. In contrast, Gemini~3.8 Flash leveraged the skill's reference guides
+		      pandoc?''}. In contrast, \texttt{Gemini~3.8 Flash} leveraged the skill's reference guides
 	      to use Python package sets using \texttt{python3.withPackages (ps: with
 	      ps; [ pandas matplotlib ])}.
 \end{enumerate}
@@ -913,11 +920,11 @@ and Figure~\ref{fig:mcp-calls-by-trial} report MCP tool invocation telemetry.
 	\caption{MCP Ablation Study on Natural Language Prompts}
 	\label{tab:mcp-ablation}\label{tab:model-telemetry}\label{tab:model-bloat}
 	\begin{tabular}{llccc}
-		\toprule \textbf{Model}   & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
-		\midrule Gemini 3.8 Flash & w/ MCP             & 95.24\%         & 100.00\%        & 221,295              \\
-		Gemini 3.8 Flash          & w/o MCP            & 97.62\%         & 100.00\%        & 235,596              \\
-		\midrule GPT-OSS 120B     & w/ MCP             & 73.81\%         & 78.57\%         & 26,974               \\
-		GPT-OSS 120B              & w/o MCP            & 71.43\%         & 85.71\%         & 38,225               \\
+		\toprule \textbf{Model}            & \textbf{Condition} & \textbf{Pass@1} & \textbf{Pass@3} & \textbf{Mean Tokens} \\
+		\midrule \texttt{Gemini 3.8 Flash} & w/ MCP             & 95.24\%         & 100.00\%        & 221,295              \\
+		\texttt{Gemini 3.8 Flash}          & w/o MCP            & 97.62\%         & 100.00\%        & 235,596              \\
+		\midrule \texttt{GPT-OSS 120B}     & w/ MCP             & 73.81\%         & 78.57\%         & 26,974               \\
+		\texttt{GPT-OSS 120B}              & w/o MCP            & 71.43\%         & 85.71\%         & 38,225               \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -928,9 +935,9 @@ and Figure~\ref{fig:mcp-calls-by-trial} report MCP tool invocation telemetry.
 	\caption{MCP Tool Invocation Comparison in MCP-Enabled Evaluations}
 	\label{tab:mcp-invocation-comparison}
 	\begin{tabular}{@{}lcccc@{}}
-		\toprule \textbf{Model}   & \textbf{Trials} & \textbf{MCP Calls} & \textbf{\% of Tool Calls} & \textbf{Mean Calls / Trial} \\
-		\midrule Gemini 3.8 Flash & 40 / 42         & 136                & 8.41\% (136 / 1,617)      & 3.40                        \\
-		GPT-OSS 120B              & 41 / 42         & 6                  & 1.02\% (6 / 590)          & 0.15                        \\
+		\toprule \textbf{Model}            & \textbf{Trials} & \textbf{MCP Calls} & \textbf{\% of Tool Calls} & \textbf{Mean Calls / Trial} \\
+		\midrule \texttt{Gemini 3.8 Flash} & 40 / 42         & 136                & 8.41\% (136 / 1,617)      & 3.40                        \\
+		\texttt{GPT-OSS 120B}              & 41 / 42         & 6                  & 1.02\% (6 / 590)          & 0.15                        \\
 		\bottomrule
 	\end{tabular}
 \end{table}
@@ -989,7 +996,7 @@ wrapper packages, the refutation of Hypothesis~\textbf{H\textsubscript{1b}}
 carries a practical advantage for classroom deployment. In line with recent findings
 by Forment et~al.~\cite{formentScaffoldingMattersMore2026} that well-structured
 CLI scaffolding often matches or outperforms specialized external servers, our
-ablation study confirms that instructors do not need to install the mcp-nixos mcp server.
+ablation study confirms that instructors do not need to install the \texttt{mcp-nixos} MCP server.
 The standalone \texttt{course-flake-generator} skill and standard
 Nix CLI commands are sufficient on their own to achieve 95\%--100\% synthesis
 accuracy.
@@ -1077,10 +1084,10 @@ and the constraints of the headless testing environment:
 	      superuser (\texttt{root}) account. Visual Studio Code, built on the Electron
 	      framework, enforces a strict sandboxing policy that rejects execution
 	      under root privileges in headless Linux environments without explicit
-	      runtime flags, terminating immediately with the diagnostic: \textit{"You are
+	      runtime flags, terminating immediately with the diagnostic: \textit{``You are
 		      trying to start Visual Studio Code as a super user which isn't recommended.
 		      If this was intended, please add the argument --no-sandbox and specify an
-		      alternate user data directory using the --user-data-dir argument."} In contrast,
+		      alternate user data directory using the --user-data-dir argument.''} In contrast,
 	      local host verification executed under a standard unprivileged user
 	      account, allowing \texttt{code --version} to exit cleanly. Similarly, on
 	      the clean macOS Tart virtual machines, the evaluation runner operated under
@@ -1098,11 +1105,11 @@ and the constraints of the headless testing environment:
 	      dynamically resolve to toolchains managed under the user's mutable home
 	      directory (\texttt{\$HOME/.rustup}). On the author's MacBook, \texttt{\textasciitilde/.rustup}
 	      already existed, prompting the model to exclude \texttt{rustup default
-		      stable} within the flake.nix file. When deployed to fresh guest environments
+		      stable} within the \texttt{flake.nix} file. When deployed to fresh guest environments
 	      where \texttt{\$HOME/.rustup} was empty, calling \texttt{rustc} failed
-	      with the diagnostic: \textit{"error: rustup could not choose a version
+	      with the diagnostic: \textit{``error: rustup could not choose a version
 		      of rustc to run, because one wasn't specified explicitly, and no default
-		      is configured."} In contrast, one synthesized trial succeeded on both Linux
+		      is configured.''} In contrast, one synthesized trial succeeded on both Linux
 	      and macOS because the model included \texttt{rustup default stable}
 	      inside the flake's \texttt{shellHook}, which automatically downloads (if missing)
 	      and configures the stable versions of \texttt{rustc} and \texttt{cargo}
@@ -1115,8 +1122,8 @@ and the constraints of the headless testing environment:
 	      compiled against GTK and X11 graphical libraries. When invoked inside
 	      the headless Docker container, the binary attempted to initialize a connection
 	      to a non-existent graphical display server, terminating with the runtime
-	      fault: \textit{"(mysql-workbench-bin): Gtk-WARNING **: cannot open
-		      display:"}. In the macOS virtual machine environment, Darwin application
+	      fault: \textit{``(mysql-workbench-bin): Gtk-WARNING **: cannot open
+		      display:''}. In the macOS virtual machine environment, Darwin application
 	      binaries and command wrappers do not depend on an X11 display socket, allowing
 	      all corresponding trials to execute without failure.
 \end{enumerate}

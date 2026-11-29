@@ -51,7 +51,6 @@ GRID_COLOR = "#e5e7eb"
 SHORT_TASK_NAMES = [
     "COSC 175\n(C++/VS Code)",
     "ITEC 451\n(McGuire)",
-    "Elixir/SQLite\n(HTML)",
     "Full-Stack\n(Elixir/Node)",
     "CS 564\n(Jupyter)",
     "Rust Toolchain\n(Brown Univ)",
@@ -86,8 +85,8 @@ RUNS = {
     },
 }
 
-# Load data from eval_results (excluding task 3: Elixir/SQLite PDF and task 6: Nix Install Guide)
-EXCLUDE_TASK_INDICES = {3, 6}
+# Load data from eval_results (excluding tasks 2 & 3: duplicate Elixir/SQLite entries and task 6: Nix Install Guide)
+EXCLUDE_TASK_INDICES = {2, 3, 6}
 
 run_data = {}
 for rid, meta in RUNS.items():
