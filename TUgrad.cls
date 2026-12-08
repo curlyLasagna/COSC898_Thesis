@@ -56,7 +56,7 @@
 \renewcommand{\thesubsubsection}{\alph{subsubsection}}
 %%% -----------------------------------------------------------------------
 \RequirePackage{titlesec}
-\titlespacing*{\chapter}{0pt}{-30pt}{24pt}
+\titlespacing*{\chapter}{0pt}{-30pt}{0pt}
 \titlespacing*{\section}{0pt}{0em}{0em}
 \titlespacing*{\subsection}{0.25in}{0em}{0em}
 \titlespacing*{\subsubsection}{0.5in}{0em}{0em}
@@ -65,7 +65,7 @@
 {\normalfont\normalsize\centering}
 {\scshape{Chapter} \thechapter.}
 {0pt}
-{\vspace{24pt}\normalsize\scshape}
+{\normalsize\scshape}
 \titleformat{name=\chapter,numberless}
 {\normalfont\normalsize\centering}
 {}
@@ -123,6 +123,7 @@
 \RequirePackage{cleveref}
 \RequirePackage{cite}
 \RequirePackage{fontspec}
+\setmainfont{Times New Roman}
 \RequirePackage{pdfpages}
 \RequirePackage{listings}
 \RequirePackage{svg}

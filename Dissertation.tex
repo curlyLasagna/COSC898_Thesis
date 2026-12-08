@@ -36,6 +36,50 @@
   tagging-setup={math/mathml/luamml/load=false}
 }
 \documentclass{TUgrad}
+% Match Towson IEEE template font (12pt Times New Roman) under LuaLaTeX
+\setmainfont{Times New Roman}
+% Match Towson spacing: 2 single-spaced lines below chapter/prelim headings and chapter numbers
+\titlespacing*{\chapter}{0pt}{-30pt}{0pt}
+\titleformat{\chapter}[display]
+{\normalfont\normalsize\centering}
+{\scshape{Chapter} \thechapter.}
+{0pt}
+{\normalsize\scshape}
+% Ensure strictly one table or figure per dedicated float page
+\makeatletter
+\setlength{\@fpsep}{\textheight}
+\renewcommand{\floatpagefraction}{0.01}
+% Ensure table number and table title appear on two separate single-spaced lines
+% (compatible with latex-lab-testphase-float PDF tagging)
+\AddToHook{begindocument/end}{%
+	\let\TU@orig@makecaption\@makecaption
+	\long\def\@makecaption#1#2{%
+		\ifdefstring{\@captype}{table}{%
+			\UseHookWithArguments{cmd/@makecaption/before}{2}{#1}{#2}%
+			\vskip\abovecaptionskip
+			\begingroup
+			\singlespacing
+			\centering
+			\UseTaggingSocket{caption/begin}{\@current@float@struct}%
+			\UseTaggingSocket{caption/label/begin}%
+			\textsc{#1}%
+			\UseTaggingSocket{caption/label/end}%
+			\\%
+			\UseTaggingSocket{para/begin}%
+			\textsc{#2}%
+			\par
+			\UseTaggingSocket{caption/end}%
+			\endgroup
+			\vskip\belowcaptionskip
+		}{%
+			\begingroup
+			\singlespacing
+			\TU@orig@makecaption{#1}{#2}%
+			\endgroup
+		}%
+	}%
+}
+\makeatother
 \newfontfamily\zedmono{ZedMonoNerdFont}[
   Path=Fonts/,
   Extension=.ttf,
@@ -68,9 +112,11 @@
 %% replace with your title, no need to type in capital, the template will make capital automatically
 % use \\ to break the lines and make the title inverse pyramid looking
 \thesistitle{
-From Assignment Documents to Reproducible Development \\
-Environments: An AI-Assisted Approach for \\
-Computer Science Education
+From Assignment Documents to \\
+Reproducible Development \\
+Environments: An AI-Assisted \\
+Approach for Computer \\
+Science Education
 }
 %% replace with your name
 \authorname{Luis Dale Gascon}

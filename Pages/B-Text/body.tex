@@ -113,7 +113,7 @@ pinned configuration (\textbf{RQ2}). Stage~6 represents the downstream classroom
 deployment target enabled by these verified artifacts, with formal human-subjects
 evaluation of student onboarding left to future work.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=\linewidth,
@@ -134,7 +134,7 @@ evaluation of student onboarding left to future work.
 This chapter details the empirical methodology and experimental design developed to
 evaluate the two primary research questions of this thesis. Section~\ref{sec:rq1-methodology}
 outlines the agentic flake generation test protocol, including dataset curation,
-and the multi-stage Pass@$k$ validation metric. Section~\ref{sec:rq2-methodology}
+and the multi-stage Pass@\textit{k} validation metric. Section~\ref{sec:rq2-methodology}
 formalizes the clean-environment replay designed to assess host-independent
 reproducibility of the generated flake across Linux containers and macOS virtual
 machines. Finally, Section~\ref{sec:testbed-infrastructure}
@@ -234,13 +234,13 @@ designates the ground-truth executables that must resolve inside the \texttt{nix
 the codebase-level shell command used to verify that project source files compile
 or interpret cleanly within the synthesized environment. The automated
 evaluation harness evaluates these human-verified assertions to determine
-whether candidate flakes satisfy the Pass@$k$ criteria and to compute package precision
+whether candidate flakes satisfy the Pass@\textit{k} criteria and to compute package precision
 and over-provisioning metrics. Table~\ref{tab:coursework-codebases} and Table~\ref{tab:coursework-documents}
 detail the complete suites of curated coursework codebases and instructional
 setup documents evaluated under this schema alongside their descriptions and
 dependencies.
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\small
 	\caption{Coursework Codebases, Descriptions, and Dependencies}
@@ -273,7 +273,7 @@ dependencies.
 	\end{tabularx}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\small
 	\caption{Instructional Course Documents, Descriptions, and Dependencies}
@@ -454,7 +454,7 @@ aggregation, behavioral auditing, and trial verification. These files capture
 telemetry across multiple levels of granularity, enabling post evaluation analysis:
 
 \begin{itemize}
-	\item \texttt{benchmark\_summary.json}: Aggregates Pass@$k$ metrics, execution
+	\item \texttt{benchmark\_summary.json}: Aggregates Pass@\textit{k} metrics, execution
 	      latency, token consumption, and dependency bloat scores across all trials.
 	      It serves as the primary machine-readable dataset for statistical
 	      analysis.
@@ -514,7 +514,7 @@ telemetry across multiple levels of granularity, enabling post evaluation analys
 	\item \texttt{trial\_meta.json}: Records structured trial execution metrics,
 	      including pass/fail status, validation stages completed, latency, token usage,
 	      and dependency precision. It supplies the ground-truth values used to calculate
-	      Pass@$k$ and bloat statistics.
+	      Pass@\textit{k} and bloat statistics.
 \end{itemize}
 
 \subsection{Three-Stage Validation Pipeline and Pass@K Formulation}
@@ -541,21 +541,22 @@ flake must satisfy a three-stage automated validation pipeline:
 	      correctly with project source files.
 \end{enumerate}
 
-To quantify synthesis reliability, we adapted the Pass@$k$ formulation from code
-generation literature~\cite{chenEvaluatingLargeLanguage2021}. Pass@$k$ measures
-the probability that at least one of $k$ generated candidate environments passes
-all validation stages, where we generate $n \ge k$ samples per task. For our
-evaluation, we set $k = 3$ and $n = 3$.
+To quantify synthesis reliability, we adapted the Pass@\textit{k} formulation from code
+generation literature~\cite{chenEvaluatingLargeLanguage2021}. Pass@\textit{k} measures
+the probability that at least one of \textit{k} generated candidate environments passes
+all validation stages, where we generate \textit{n} ≥ \textit{k} samples per task. For our
+evaluation, we set \textit{k} = 3 and \textit{n} = 3.
 
 This formulation calculates the probability that an instructor obtains at least one
 working environment without having to evaluate every trial sequentially.
-Specifically, we calculate Pass@$k$ using the unbiased estimator introduced by
+Specifically, we calculate Pass@\textit{k} using the unbiased estimator introduced by
 Chen et~al.~\cite{chenEvaluatingLargeLanguage2021}:
+{\tagpdfsetup{math/alt/use=true}%
 \[
 	\mathrm{pass@}k := \underset{\text{Problems}}{\mathrm{E}}\left[ 1 - \frac{\binom{n-c}{k}}{\binom{n}{k}}
 		\right]
-\]
-where $n$ is the total number of generated candidate samples per task and $c$ is
+\]}
+where \textit{n} is the total number of generated candidate samples per task and \textit{c} is
 the number of samples that successfully pass all three validation stages.
 
 \section{Clean-Environment Reproducibility Protocol}
@@ -638,7 +639,7 @@ virtual machine. Table~\ref{tab:host-specifications} summarizes the hardware and
 environment of the primary host machine used for synthesis orchestration and local
 validation.
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\caption{Host Machine Hardware and System Environment}
 	\label{tab:host-specifications}
@@ -696,7 +697,7 @@ demonstrating that procedural scaffolding and closed-loop verification
 substantially narrow the synthesis reliability gap between frontier and open-weight
 models on natural language specifications.
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\caption{Agent \texttt{flake.nix} Generation Performance on Natural Language Prompts}
 	\label{tab:model-synthesis-results}
@@ -710,7 +711,7 @@ models on natural language specifications.
 	\end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=\linewidth,
@@ -719,11 +720,11 @@ models on natural language specifications.
 	]{
 		Figures/natural_lang_pass_k_comparison.pdf
 	}
-	\caption{Pass@$k$ on Natural Language Specification Prompts }
+	\caption{Pass@\textit{k} on Natural Language Specification Prompts }
 	\label{fig:nl-pass-k-comparison}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=\linewidth,
@@ -748,7 +749,7 @@ to parse unstructured document before generating a \texttt{flake.nix}. Table~\re
 presents the comparative synthesis accuracy and token consumption across the six instructional
 documents.
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\caption{Agent Performance on Instructional Course Documents}
 	\label{tab:doc-results}
@@ -762,7 +763,7 @@ documents.
 	\end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=0.85\linewidth,
@@ -771,11 +772,11 @@ documents.
 	]{
 		Figures/document-gpt-oss-120b-pass-at-k.pdf
 	}
-	\caption{\texttt{GPT-OSS~120B} Pass@$k$ Comparison on Instructional Course Documents}
+	\caption{\texttt{GPT-OSS~120B} Pass@\textit{k} Comparison on Instructional Course Documents}
 	\label{fig:doc-gpt-oss-pass-at-k}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=\linewidth,
@@ -831,7 +832,7 @@ and file inspection tools to analyze source files, and build manifests. Table~\r
 reports the comparative synthesis accuracy and mean token usage on existing
 coursework repositories.
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\caption{Agent Performance on Existing Coursework Codebases}
 	\label{tab:codebase-results}
@@ -845,7 +846,7 @@ coursework repositories.
 	\end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=0.9\linewidth,
@@ -854,11 +855,11 @@ coursework repositories.
 	]{
 		Figures/codebase-overall-pass-at-k.pdf
 	}
-	\caption{Overall Pass@$k$ on Existing Coursework Codebases}
+	\caption{Overall Pass@\textit{k} on Existing Coursework Codebases}
 	\label{fig:codebase-overall-pass-at-k}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=\linewidth,
@@ -915,7 +916,7 @@ MCP server. Table~\ref{tab:mcp-ablation} summarizes Pass@1, Pass@3, and mean
 token consumption across both MCP conditions, while Table~\ref{tab:mcp-invocation-comparison}
 and Figure~\ref{fig:mcp-calls-by-trial} report MCP tool invocation telemetry.
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\caption{MCP Ablation Study on Natural Language Prompts}
 	\label{tab:mcp-ablation}\label{tab:model-telemetry}\label{tab:model-bloat}
@@ -929,7 +930,7 @@ and Figure~\ref{fig:mcp-calls-by-trial} report MCP tool invocation telemetry.
 	\end{tabular}
 \end{table}
 
-\begin{table}[htbp]
+\begin{table}[p]
 	\centering
 	\small
 	\caption{MCP Tool Invocation Comparison in MCP-Enabled Evaluations}
@@ -942,7 +943,7 @@ and Figure~\ref{fig:mcp-calls-by-trial} report MCP tool invocation telemetry.
 	\end{tabular}
 \end{table}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=\linewidth,
@@ -1029,7 +1030,7 @@ a subset of trials experienced \texttt{functional\_failure}, wherein the
 environment successfully activated with all dependencies present, but task-specific
 headless test commands exited with non-zero status codes.
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=0.92\linewidth,
@@ -1042,7 +1043,7 @@ headless test commands exited with non-zero status codes.
 	\label{fig:rq2-linux-results}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[p]
 	\centering
 	\includegraphics[
 		width=0.92\linewidth,
